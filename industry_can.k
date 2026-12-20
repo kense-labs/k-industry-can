@@ -1,7 +1,7 @@
 namespace industry_can;
 
 import std;
-import .internal.core;
+import .internal.industry_can_core;
 
 struct CanFrame {
     ok:       bool = false,
@@ -32,5 +32,5 @@ fn decode_frame(arb_id: i64, extended: bool, dlc: i64, payload: const u8[:]) -> 
     if payload.len < dlc {
         return CanFrame { ok: false, rc: 3, .. };
     }
-    return CanFrame { ok: true, rc: 0, arb_id: arb_id, extended: extended, dlc: dlc, word0: core::pack_first_u16(payload, dlc) };
+    return CanFrame { ok: true, rc: 0, arb_id: arb_id, extended: extended, dlc: dlc, word0: industry_can_core::pack_first_u16(payload, dlc) };
 }
