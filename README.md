@@ -1,6 +1,6 @@
 # k-industry-can
 
-K1843 · 总线帧解码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1843 · 总线帧解码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CAN 2.0A/2.0B 工业总线帧解码，校验标准 11 位与扩展 29 位仲裁 ID、DLC (0..8) 与负载字节完整性。
 
@@ -11,7 +11,7 @@ CAN 2.0A/2.0B 工业总线帧解码，校验标准 11 位与扩展 29 位仲裁 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_can;`：
 
 ```sh
-k add kense-labs/k-industry-can --version "^0.1.0"
+k add kense-labs/k-industry-can --version "^0.1.1"
 k lock
 k audit
 ```
