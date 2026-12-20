@@ -1,0 +1,8 @@
+{
+  "scope": "CAN 2.0A/2.0B 工业总线帧解码，校验标准 11 位与扩展 29 位仲裁 ID、DLC (0..8) 与负载字节完整性。",
+  "domain": "标准/扩展帧 ID、DLC 边界 0..9 与截断负载共 24 组 CAN 帧验证。",
+  "mutant": [
+    "    if !extended && (arb_id < 0 || arb_id > 2047) {",
+    "    if !extended && arb_id < 0 {"
+  ]
+}
