@@ -12,14 +12,14 @@ struct CanFrame {
     word0:    i64  = 0,
 }
 
-fn can_diagnostic(rc: i64) -> const u8[:] {
+inline fn can_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "arbitration_id_out_of_range"; }
     if rc == 2 { return "invalid_can_dlc"; }
     return "payload_shorter_than_dlc";
 }
 
-fn decode_frame(arb_id: i64, extended: bool, dlc: i64, payload: const u8[:]) -> CanFrame {
+inline fn decode_frame(arb_id: i64, extended: bool, dlc: i64, payload: const u8[:]) -> CanFrame {
     if !extended && (arb_id < 0 || arb_id > 2047) {
         return CanFrame { ok: false, rc: 1, .. };
     }
